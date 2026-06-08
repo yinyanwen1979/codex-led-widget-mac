@@ -21,12 +21,12 @@ let planDisplayOverride = "AUTO";
 let lastTrayRestoreAt = 0;
 let isCollapsed = false;
 
-const BASE_WIDTH = 438;
-const BASE_HEIGHT = 268;
-const COLLAPSED_WIDTH = 232;
-const COLLAPSED_HEIGHT = 68;
+const BASE_WIDTH = 720;
+const BASE_HEIGHT = 340;
+const COLLAPSED_WIDTH = 312;
+const COLLAPSED_HEIGHT = 84;
 const WIDGET_SIZES = {
-  small: { label: "小", scale: 0.78 },
+  small: { label: "小", scale: 0.5 },
   medium: { label: "中", scale: 1 },
   large: { label: "大", scale: 1.18 }
 };
@@ -72,6 +72,7 @@ function createWindow() {
     frame: false,
     transparent: true,
     resizable: false,
+    focusable: false,
     alwaysOnTop: isAlwaysOnTop,
     skipTaskbar: true,
     show: false,
@@ -90,7 +91,7 @@ function createWindow() {
   mainWindow.once("ready-to-show", () => {
     mainWindow.webContents.setZoomFactor(bounds.scale);
     pinToDesktop();
-    mainWindow.show();
+    mainWindow.showInactive();
     placeWindowTopRight();
   });
 
@@ -107,6 +108,10 @@ function createWindow() {
         pinToDesktop();
       }
     }, 50);
+  });
+
+  mainWindow.on("blur", () => {
+    setTimeout(pinToDesktop, 50);
   });
 
   mainWindow.on("closed", () => {
@@ -203,11 +208,11 @@ function setAlwaysOnTop(value) {
 function pinToDesktop() {
   if (!mainWindow || mainWindow.isDestroyed()) return;
   mainWindow.setSkipTaskbar(true);
+  mainWindow.setFocusable(false);
   mainWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-  mainWindow.setAlwaysOnTop(true, "screen-saver", 1);
+  mainWindow.setAlwaysOnTop(true, "floating", 1);
   mainWindow.setOpacity(1);
   mainWindow.showInactive();
-  mainWindow.moveTop();
 }
 
 function toggleWindow() {
@@ -259,14 +264,9 @@ function restoreWindowFromTray() {
     setWidgetCollapsed(false);
   }
 
-  app.focus({ steal: true });
   placeWindowTopRight();
   mainWindow.showInactive();
-  mainWindow.show();
   pinToDesktop();
-  mainWindow.moveTop();
-  mainWindow.focus();
-  mainWindow.webContents.focus();
   mainWindow.flashFrame(false);
 }
 

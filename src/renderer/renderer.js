@@ -9,7 +9,10 @@ const els = {
   statusText: document.getElementById("statusText"),
   collapsedRemaining: document.getElementById("collapsedRemaining"),
   remaining: document.getElementById("remaining"),
+  dollTip: document.getElementById("dollTip"),
   liquidFill: document.getElementById("liquidFill"),
+  primaryCard: document.getElementById("primaryCard"),
+  secondaryCard: document.getElementById("secondaryCard"),
   primaryText: document.getElementById("primaryText"),
   secondaryText: document.getElementById("secondaryText"),
   planText: document.getElementById("planText"),
@@ -127,6 +130,45 @@ function quotaState(percent) {
   return "available";
 }
 
+function busyLevel(percent) {
+  if (!Number.isFinite(percent)) return 1;
+  if (percent <= 25) return 4;
+  if (percent <= 50) return 3;
+  if (percent <= 75) return 2;
+  return 1;
+}
+
+function windowState(window) {
+  if (!window || !Number.isFinite(window.remainingPercent)) return "unknown";
+  if (window.remainingPercent <= 0) return "empty";
+  if (window.remainingPercent < 10) return "low";
+  return "available";
+}
+
+function renderWindowAlertStates(quota) {
+  const primaryState = windowState(quota.primary);
+  const secondaryState = windowState(quota.secondary);
+  const isAlert = primaryState === "low" || primaryState === "empty" || secondaryState === "low" || secondaryState === "empty";
+
+  els.body.dataset.primaryState = primaryState;
+  els.body.dataset.secondaryState = secondaryState;
+  els.body.dataset.alert = isAlert ? "true" : "false";
+  els.primaryCard.dataset.windowState = primaryState;
+  els.secondaryCard.dataset.windowState = secondaryState;
+
+  if (primaryState === "empty") {
+    els.dollTip.textContent = locale === "zh" ? "5小时月相已暗" : "5h moon is spent";
+  } else if (primaryState === "low") {
+    els.dollTip.textContent = locale === "zh" ? "5小时窗口将尽" : "5h window is low";
+  } else if (secondaryState === "empty") {
+    els.dollTip.textContent = locale === "zh" ? "7天星轨已暗" : "7d stars are spent";
+  } else if (secondaryState === "low") {
+    els.dollTip.textContent = locale === "zh" ? "7天窗口将尽" : "7d window is low";
+  } else {
+    els.dollTip.textContent = locale === "zh" ? "月光仍充盈" : "Moonlight is steady";
+  }
+}
+
 function render(quota) {
   if (!quota) return;
   lastQuota = quota;
@@ -137,6 +179,7 @@ function render(quota) {
   const safePercent = Number.isFinite(percent) ? Math.max(0, Math.min(100, Math.round(percent))) : 0;
 
   els.body.dataset.state = state;
+  els.body.dataset.busyLevel = String(busyLevel(safePercent));
   els.trafficLight.className = `traffic-light ${state}`;
   els.statusDot.className = `status-dot ${state}`;
   els.stateText.textContent = state === "available" ? t("available") : state === "low" ? t("low") : state === "empty" ? t("empty") : t("loading");
@@ -146,10 +189,11 @@ function render(quota) {
   document.getElementById("primaryLabel").textContent = t("primary");
   document.getElementById("secondaryLabel").textContent = t("secondary");
   document.getElementById("planLabel").textContent = t("plan");
+  renderWindowAlertStates(quota);
 
   els.liquidFill.style.height = `${safePercent}%`;
-  els.primaryText.textContent = formatWindow(quota.primary);
-  els.secondaryText.textContent = formatWindow(quota.secondary);
+  renderWindowText(els.primaryText, quota.primary);
+  renderWindowText(els.secondaryText, quota.secondary);
   els.planText.textContent = formatPlan(quota.planType);
   const cacheLabel = quota.fromCache ? ` · ${t("cached")}` : "";
   els.statusText.textContent = `${t("refreshed")} ${formatClock(new Date(quota.fetchedAt || Date.now()))}${cacheLabel}`;
@@ -168,6 +212,13 @@ function renderError(error) {
   els.primaryText.textContent = "--";
   els.secondaryText.textContent = "--";
   els.planText.textContent = "--";
+  els.body.dataset.primaryState = "unknown";
+  els.body.dataset.secondaryState = "unknown";
+  els.body.dataset.alert = "true";
+  els.body.dataset.busyLevel = "4";
+  els.primaryCard.dataset.windowState = "unknown";
+  els.secondaryCard.dataset.windowState = "unknown";
+  els.dollTip.textContent = locale === "zh" ? "星讯暂断" : "Signal lost";
 }
 
 function formatPlan(planType) {
@@ -193,6 +244,22 @@ function formatWindow(window) {
   const percent = Number.isFinite(window.remainingPercent) ? `${window.remainingPercent}%` : "--%";
   const reset = formatRemaining(window.resetsAt);
   return `${percent} · ${reset}`;
+}
+
+function renderWindowText(target, window) {
+  const percent = window && Number.isFinite(window.remainingPercent) ? `${window.remainingPercent}%` : "--%";
+  const reset = window ? formatRemaining(window.resetsAt) : "--";
+  target.replaceChildren();
+
+  const percentNode = document.createElement("span");
+  percentNode.className = "window-percent";
+  percentNode.textContent = percent;
+
+  const resetNode = document.createElement("span");
+  resetNode.className = "window-reset";
+  resetNode.textContent = reset;
+
+  target.append(percentNode, resetNode);
 }
 
 function formatRemaining(isoString) {

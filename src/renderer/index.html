@@ -8,8 +8,11 @@
   </head>
   <body data-state="loading">
     <main class="widget">
-      <div class="ambient ambient-a"></div>
-      <div class="ambient ambient-b"></div>
+      <div class="moonlit-sky" aria-hidden="true"></div>
+      <div class="tower-window" aria-hidden="true"></div>
+      <div class="starfield" aria-hidden="true"></div>
+      <div class="astral-line line-a" aria-hidden="true"></div>
+      <div class="astral-line line-b" aria-hidden="true"></div>
 
       <header class="titlebar">
         <div class="brand">
@@ -47,33 +50,79 @@
       </header>
 
       <section class="content">
-        <div id="liquidMeter" class="liquid-meter" aria-label="Codex 剩余额度">
-          <div class="glass-rim"></div>
-          <div id="liquidFill" class="liquid-fill">
-            <div class="wave wave-one"></div>
-            <div class="wave wave-two"></div>
+        <aside class="doll-stage">
+          <div class="doll-moon"></div>
+          <div class="walking-doll" aria-hidden="true">
+            <img class="moon-witch-doll" src="./assets/ranni-doll.png" alt="" />
+            <span class="potion-bottle potion-one">
+              <span class="potion-neck"></span>
+              <span class="potion-glass"></span>
+              <span class="potion-liquid"></span>
+              <span class="potion-shine"></span>
+            </span>
+            <span class="potion-bottle potion-two">
+              <span class="potion-neck"></span>
+              <span class="potion-glass"></span>
+              <span class="potion-liquid"></span>
+              <span class="potion-shine"></span>
+            </span>
+            <span class="potion-bottle potion-three">
+              <span class="potion-neck"></span>
+              <span class="potion-glass"></span>
+              <span class="potion-liquid"></span>
+              <span class="potion-shine"></span>
+            </span>
+            <span class="potion-bottle potion-four">
+              <span class="potion-neck"></span>
+              <span class="potion-glass"></span>
+              <span class="potion-liquid"></span>
+              <span class="potion-shine"></span>
+            </span>
           </div>
-          <div class="shine"></div>
-          <div class="meter-copy">
-            <strong id="remaining">--%</strong>
-            <span id="remainingLabel">剩余</span>
+          <div id="dollTip" class="doll-tip">月光仍充盈</div>
+        </aside>
+
+        <div class="quota-surface">
+          <div id="liquidMeter" class="liquid-meter" aria-label="Codex 剩余额度">
+            <div class="dark-moon" aria-hidden="true"></div>
+            <div class="meter-crown" aria-hidden="true"></div>
+            <div class="glass-rim"></div>
+            <div id="liquidFill" class="liquid-fill">
+              <div class="wave wave-one"></div>
+              <div class="wave wave-two"></div>
+            </div>
+            <div class="shine"></div>
+            <div class="meter-copy">
+              <strong id="remaining">--%</strong>
+              <span id="remainingLabel">剩余</span>
+            </div>
+          </div>
+
+          <div class="quota-panel">
+            <div id="primaryCard" class="quota-card primary">
+              <span class="card-mark" aria-hidden="true"></span>
+              <span id="primaryLabel">5小时窗口</span>
+              <strong id="primaryText">--</strong>
+            </div>
+            <div id="secondaryCard" class="quota-card secondary">
+              <span class="card-mark" aria-hidden="true"></span>
+              <span id="secondaryLabel">7天窗口</span>
+              <strong id="secondaryText">--</strong>
+            </div>
+            <div class="quota-card slim">
+              <span class="card-mark" aria-hidden="true"></span>
+              <span id="planLabel">计划</span>
+              <strong id="planText">--</strong>
+            </div>
           </div>
         </div>
 
-        <div class="quota-panel">
-          <div class="quota-card primary">
-            <span id="primaryLabel">5小时窗口</span>
-            <strong id="primaryText">--</strong>
-          </div>
-          <div class="quota-card">
-            <span id="secondaryLabel">7天窗口</span>
-            <strong id="secondaryText">--</strong>
-          </div>
-          <div class="quota-card slim">
-            <span id="planLabel">计划</span>
-            <strong id="planText">--</strong>
-          </div>
-        </div>
+        <aside class="tower-stage" aria-hidden="true">
+          <div class="tower-aura"></div>
+          <div class="tower-snow snow-a"></div>
+          <div class="tower-snow snow-b"></div>
+          <img class="wizard-tower-figure" src="./assets/wizard-tower-figure.png" alt="" />
+        </aside>
       </section>
 
       <footer class="status">

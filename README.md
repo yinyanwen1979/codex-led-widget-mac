@@ -1,6 +1,6 @@
 # Codex LED Widget for macOS
 
-A beautiful macOS desktop widget that shows your local Codex quota at a glance.
+A moonlit macOS desktop widget that shows your local Codex quota at a glance.
 
 [中文说明](./README.zh-CN.md)
 
@@ -20,6 +20,12 @@ Open the `.dmg`, drag **Codex LED Widget** into **Applications**, then launch it
 
 The release build is prepared for Apple Silicon, Intel Mac, and Universal macOS artifacts.
 
+## What It Does
+
+Codex LED Widget is a small desktop companion for people who use Codex every day. It reads the local Codex quota state, then presents the remaining usage window as a macOS-style desktop widget with a moonlit fantasy visual design.
+
+The current design uses a chibi moon-witch figurine, glowing magic bottles, a blue-white wizard tower, and falling snow. When your quota is healthy, the bottles glow blue or green. When the 5-hour or 7-day window is close to exhaustion, the widget switches into an alert state with red potion lighting and faster visual emphasis.
+
 ## Why
 
 If you use Codex heavily, checking the quota page again and again gets old fast. Codex LED Widget keeps the important quota state on your desktop:
@@ -34,14 +40,28 @@ If you use Codex heavily, checking the quota page again and again gets old fast.
 - Reads local Codex quota through the Codex app-server.
 - Shows remaining quota for the active window.
 - Displays 5-hour and 7-day quota windows with reset countdowns.
+- Highlights the 5-hour and 7-day windows separately, including low and exhausted states.
 - Supports Free, Go, Plus, Pro, Business, Team, and Enterprise plan labels.
 - Supports Chinese and English UI.
-- Supports small, medium, and large widget sizes.
-- Stays on the desktop like a calendar or weather widget.
+- Supports small, medium, and large widget sizes. The small size is tuned to feel close to native macOS weather widgets.
+- Stays pinned on the desktop like a calendar or weather widget, without taking over the Dock or task switcher.
 - Collapses into a visible desktop pill instead of disappearing.
 - Refreshes automatically every 60 seconds, with a manual refresh action.
+- Shows a chibi moon-witch animation while Codex is working.
+- Uses one to four magic bottles to reflect busy or low-quota states.
+- Shows a winter wizard tower scene with falling snow.
 - Supports GitHub Release based automatic updates in packaged builds.
 - Includes a macOS menu bar entry for restore, refresh, size, plan, and launch-at-login actions.
+
+## Current Desktop Widget UI
+
+The current version is designed as a compact desktop widget rather than a normal app window:
+
+- **Left panel:** moon-witch figurine, animated magic bottles, and current state text.
+- **Center panel:** circular quota meter, 5-hour window, 7-day window, and plan label.
+- **Right panel:** blue-white wizard tower with winter snow.
+- **Alert behavior:** low or exhausted quota windows trigger red potion lighting and stronger animation.
+- **Desktop behavior:** the window is frameless, transparent, hidden from the Dock, visible across workspaces, and restored automatically if macOS hides it.
 
 ## Privacy
 
