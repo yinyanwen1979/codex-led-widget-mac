@@ -4,9 +4,9 @@
 
 [English](./README.md)
 
-[![最新版](https://img.shields.io/github/v/release/halaoluan/codex-led-widget-mac?label=download)](https://github.com/halaoluan/codex-led-widget-mac/releases/latest)
+[![最新版](https://img.shields.io/github/v/release/yinyanwen1979/codex-led-widget-mac?label=download)](https://github.com/yinyanwen1979/codex-led-widget-mac/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
-[![macOS](https://img.shields.io/badge/macOS-Universal-black)](https://github.com/halaoluan/codex-led-widget-mac/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-Universal-black)](https://github.com/yinyanwen1979/codex-led-widget-mac/releases/latest)
 
 ![Codex LED Widget 预览图](./assets/5.png)
 
@@ -14,7 +14,7 @@
 
 下载最新版 DMG：
 
-**[下载 Codex LED Widget for macOS](https://github.com/halaoluan/codex-led-widget-mac/releases/latest)**
+**[下载 Codex LED Widget for macOS](https://github.com/yinyanwen1979/codex-led-widget-mac/releases/latest)**
 
 打开 `.dmg`，把 **Codex LED Widget** 拖进 **Applications**，然后启动即可。
 
@@ -83,7 +83,7 @@ account/rateLimits/read
 
 ### 方式一：下载发行版
 
-从 [GitHub Releases](https://github.com/halaoluan/codex-led-widget-mac/releases/latest) 下载最新版 `.dmg`，打开后拖入 Applications。
+从 [GitHub Releases](https://github.com/yinyanwen1979/codex-led-widget-mac/releases/latest) 下载最新版 `.dmg`，打开后拖入 Applications。
 
 如果发行版已经完成 Apple Developer ID 签名和 notarization，macOS 应该可以正常打开。如果你使用的是未签名社区构建，首次打开时可能需要到 **系统设置 > 隐私与安全性** 里允许打开。
 

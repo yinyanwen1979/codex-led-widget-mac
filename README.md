@@ -4,9 +4,9 @@ A moonlit macOS desktop widget that shows your local Codex quota at a glance.
 
 [中文说明](./README.zh-CN.md)
 
-[![Latest release](https://img.shields.io/github/v/release/halaoluan/codex-led-widget-mac?label=download)](https://github.com/halaoluan/codex-led-widget-mac/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/yinyanwen1979/codex-led-widget-mac?label=download)](https://github.com/yinyanwen1979/codex-led-widget-mac/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
-[![macOS](https://img.shields.io/badge/macOS-Universal-black)](https://github.com/halaoluan/codex-led-widget-mac/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-Universal-black)](https://github.com/yinyanwen1979/codex-led-widget-mac/releases/latest)
 
 ![Codex LED Widget preview](./assets/5.png)
 
@@ -14,7 +14,7 @@ A moonlit macOS desktop widget that shows your local Codex quota at a glance.
 
 Download the latest DMG:
 
-**[Download Codex LED Widget for macOS](https://github.com/halaoluan/codex-led-widget-mac/releases/latest)**
+**[Download Codex LED Widget for macOS](https://github.com/yinyanwen1979/codex-led-widget-mac/releases/latest)**
 
 Open the `.dmg`, drag **Codex LED Widget** into **Applications**, then launch it.
 
@@ -83,7 +83,7 @@ account/rateLimits/read
 
 ### Option 1: Download a release
 
-Download the latest `.dmg` from [GitHub Releases](https://github.com/halaoluan/codex-led-widget-mac/releases/latest), open it, and move the app to Applications.
+Download the latest `.dmg` from [GitHub Releases](https://github.com/yinyanwen1979/codex-led-widget-mac/releases/latest), open it, and move the app to Applications.
 
 If the release is signed and notarized, macOS should open it normally. If you are using an unsigned community build and macOS shows a first-run security prompt, open **System Settings > Privacy & Security** and allow the app to run.
 
